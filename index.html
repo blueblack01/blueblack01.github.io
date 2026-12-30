@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Portfólio de Carlos Gabriel D Pinheiro — estudante de Análise e Desenvolvimento de Sistemas na Estácio, São Paulo/SP. Projetos, conhecimentos e formação." />
+    <title>Carlos Gabriel D Pinheiro — Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f8fa;
+        --surface: #ffffff;
+        --surface-2: #eef1f5;
+        --ink: #131a24;
+        --ink-2: #46536a;
+        --ink-3: #6b788e;
+        --line: #dde3ec;
+        --accent: #1d4ed8;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3ebfd;
+        --ok: #15803d;
+        --ok-soft: #e2f4e8;
+        --term-bg: #0d1522;
+        --term-ink: #c9d6ea;
+        --term-dim: #7d8ea9;
+        --term-green: #4ade80;
+        --shadow: 0 1px 2px rgba(19, 26, 36, .05), 0 10px 30px -18px rgba(19, 26, 36, .25);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1017;
+          --surface: #121a26;
+          --surface-2: #182233;
+          --ink: #e8edf5;
+          --ink-2: #a9b6c9;
+          --ink-3: #7d8ea9;
+          --line: #243145;
+          --accent: #5b8cff;
+          --accent-ink: #0b1017;
+          --accent-soft: #1b2c4d;
+          --ok: #4ade80;
+          --ok-soft: #14301f;
+          --term-bg: #080d15;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -18px rgba(0,0,0,.7);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+      .nav-name { font-weight: 700; font-size: 15px; letter-spacing: -.01em; margin-right: auto; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .nav-name span { color: var(--accent); }
+      .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
+      .nav-links a {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500;
+        padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--surface-2); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 64px 0 8px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+      @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.55fr 1fr; align-items: start; } }
+      .status-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--ok-soft); color: var(--ok);
+        font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      }
+      .status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+      h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 6px; font-weight: 700; }
+      .role { font-size: clamp(17px, 2.6vw, 21px); color: var(--ink-2); font-weight: 500; margin: 0 0 18px; }
+      .role strong { color: var(--ink); font-weight: 600; }
+      .hero p.lead { color: var(--ink-2); font-size: 16.5px; max-width: 56ch; margin: 0 0 26px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 44px; padding: 10px 18px; border-radius: 10px;
+        font-size: 15px; font-weight: 600; text-decoration: none;
+        border: 1px solid transparent; cursor: pointer;
+      }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { filter: brightness(1.08); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--ink-3); }
+      .meta-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; color: var(--ink-3); font-size: 14px; }
+      .meta-line span { display: inline-flex; align-items: center; gap: 7px; }
+      .meta-line svg { width: 15px; height: 15px; }
+
+      .fact-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 22px;
+      }
+      .fact-card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 14px; font-weight: 600; }
+      .fact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+      .fact-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; }
+      .fact-list .k { color: var(--ink-3); min-width: 86px; flex: none; font-size: 13px; padding-top: 2px; }
+      .fact-list .v { font-weight: 500; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0 4px; scroll-margin-top: 72px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 { font-size: clamp(24px, 4vw, 30px); letter-spacing: -.015em; margin: 0 0 6px; font-weight: 700; }
+      .sec-head p { color: var(--ink-2); margin: 0; max-width: 62ch; }
+      .prose { color: var(--ink-2); max-width: 68ch; }
+      .prose p { margin: 0 0 14px; }
+      .prose strong { color: var(--ink); }
+
+      /* ---------- Featured project ---------- */
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .project-body { padding: 26px; display: grid; gap: 26px; }
+      @media (min-width: 860px) { .project-body { grid-template-columns: 1.25fr 1fr; padding: 32px; } }
+      .proj-flag {
+        display: inline-block; background: var(--accent-soft); color: var(--accent);
+        font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+      }
+      .project h3 { font-size: 24px; margin: 0 0 8px; letter-spacing: -.01em; }
+      .project .desc { color: var(--ink-2); margin: 0 0 16px; }
+      .feat-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 9px; }
+      .feat-list li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+      .feat-list svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--ok); }
+      .feat-list strong { color: var(--ink); font-weight: 600; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+      .tag {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px;
+        background: var(--surface-2); color: var(--ink-2);
+        padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+      }
+      .proj-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      .term {
+        background: var(--term-bg); border-radius: 10px; overflow: hidden;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.75;
+        align-self: start;
+      }
+      .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .term-bar .t { margin-left: 8px; color: var(--term-dim); font-size: 12px; }
+      .term pre { margin: 0; padding: 16px 18px 18px; color: var(--term-ink); white-space: pre-wrap; word-break: break-word; }
+      .term .dim { color: var(--term-dim); }
+      .term .grn { color: var(--term-green); font-weight: 600; }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+      .stat { background: var(--surface); padding: 16px 12px; text-align: center; }
+      .stat b { display: block; font-size: 21px; letter-spacing: -.01em; }
+      .stat span { font-size: 12.5px; color: var(--ink-3); }
+
+      .next-grid { display: grid; gap: 14px; margin-top: 14px; }
+      @media (min-width: 700px) { .next-grid { grid-template-columns: 1fr 1fr; } }
+      .next-card {
+        border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 22px;
+        background: transparent; color: var(--ink-2);
+      }
+      .next-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+      .next-card p { margin: 0; font-size: 14.5px; }
+      .wip { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; margin-bottom: 10px; }
+
+      /* ---------- Skills ---------- */
+      .skill-groups { display: grid; gap: 26px; }
+      @media (min-width: 860px) { .skill-groups { grid-template-columns: repeat(3, 1fr); } }
+      .skill-group h3 { font-size: 15px; margin: 0 0 12px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+      .skill-group h3 svg { width: 18px; height: 18px; color: var(--accent); }
+      .skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .skill {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+      }
+      .skill .name { font-weight: 600; font-size: 14.5px; }
+      .skill .note { color: var(--ink-3); font-size: 12.5px; display: block; font-weight: 400; }
+      .lvl { margin-left: auto; flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+      .honest-note {
+        margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; color: var(--ink-2); font-size: 15px;
+      }
+      .honest-note strong { color: var(--ink); }
+
+      /* ---------- Education ---------- */
+      .edu-list { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+      .edu { display: grid; gap: 4px; padding: 20px 22px; }
+      .edu + .edu { border-top: 1px solid var(--line); }
+      @media (min-width: 700px) { .edu { grid-template-columns: 1fr auto; gap: 4px 20px; align-items: start; } }
+      .edu h3 { margin: 0; font-size: 16.5px; }
+      .edu .org { color: var(--accent); font-weight: 600; font-size: 14px; }
+      .edu p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 62ch; }
+      .edu .when { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; justify-self: start; }
+      .when.doing { background: var(--accent-soft); color: var(--accent); }
+      .when.done { background: var(--ok-soft); color: var(--ok); }
+
+      /* ---------- Contact ---------- */
+      .contact-grid { display: grid; gap: 12px; }
+      @media (min-width: 700px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+      .contact-card {
+        display: flex; align-items: center; gap: 14px; text-decoration: none;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; color: var(--ink); min-height: 76px; box-shadow: var(--shadow);
+      }
+      .contact-card:hover { border-color: var(--accent); }
+      .contact-card .ic { width: 42px; height: 42px; flex: none; border-radius: 10px; background: var(--surface-2); display: grid; place-items: center; }
+      .contact-card .ic svg { width: 21px; height: 21px; }
+      .contact-card b { display: block; font-size: 15px; }
+      .contact-card span { color: var(--ink-3); font-size: 13.5px; }
+      .contact-card .arr { margin-left: auto; color: var(--ink-3); font-size: 18px; }
+
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--ink-3); font-size: 13.5px; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+      @media (max-width: 640px) {
+        .nav-in { flex-wrap: wrap; padding-top: 8px; padding-bottom: 4px; row-gap: 2px; }
+        .nav-links { width: 100%; }
+        .nav-links a { padding: 8px 9px; font-size: 13.5px; }
+        .hero { padding-top: 40px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap nav-in">
+        <a class="nav-name" href="#inicio">Gabriel<span>.</span>dev</a>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#conhecimentos">Conhecimentos</a>
+          <a href="#formacao">Formação</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero wrap" id="inicio">
+      <div class="hero-grid">
+        <div>
+          <span class="status-pill">Aberto a estágio em TI — remoto</span>
+          <h1>Carlos Gabriel<br />D Pinheiro</h1>
+          <p class="role">Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> na Estácio</p>
+          <p class="lead">
+            Estou começando na área de tecnologia e construindo meu caminho com projetos reais:
+            estudo, desenvolvo, testo e publico — um projeto de cada vez, com código aberto no GitHub
+            para qualquer pessoa acompanhar e sugerir melhorias.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/blueblack01" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              Ver GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/carlos-gabriel-d-pinheiro" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="#projetos">Meus projetos</a>
+          </div>
+          <div class="meta-line">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              São Paulo/SP, Brasil
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+              ADS — Estácio (em andamento)
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+              Português · Inglês em estudo
+            </span>
+          </div>
+        </div>
+
+        <aside class="fact-card" aria-label="Resumo rápido">
+          <h2>Resumo rápido</h2>
+          <ul class="fact-list">
+            <li><span class="k">Formação</span><span class="v">ADS na Estácio — cursando</span></li>
+            <li><span class="k">Foco atual</span><span class="v">Desenvolvimento web e IA generativa</span></li>
+            <li><span class="k">Projeto</span><span class="v">Cadastro de Alunos — publicado no GitHub</span></li>
+            <li><span class="k">Testes</span><span class="v">45/45 automatizados passando</span></li>
+            <li><span class="k">Comunidade</span><span class="v">Membro ativo do GEAR (Google Developers)</span></li>
+            <li><span class="k">Objetivo</span><span class="v">Primeiro estágio em TI</span></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="sobre">
+        <div class="sec-head">
+          <h2>Sobre mim</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Sou estudante de <strong>Análise e Desenvolvimento de Sistemas na Estácio</strong> e estou
+            construindo minha base em tecnologia do jeito certo: estudando os fundamentos e aplicando
+            tudo em projetos de verdade, com código público, testes e revisão.
+          </p>
+          <p>
+            Meu primeiro projeto completo, o <strong>Cadastro de Alunos</strong>, nasceu como um sistema
+            simples e evoluiu até virar uma aplicação com banco de dados, área de administrador e uma
+            suíte de testes automatizados — passou até por uma auditoria de segurança completa antes
+            de ser publicado no GitHub.
+          </p>
+          <p>
+            Também estudo <strong>inteligência artificial generativa e engenharia de prompt</strong> —
+            faço cursos no Google Skills, sou membro ativo da comunidade GEAR (Gemini Agent Ready) do
+            Google Developers e desenvolvo com apoio de IA (vibe coding), sempre revisando e testando
+            o que é gerado. Meu objetivo agora é conquistar o <strong>primeiro estágio em TI</strong>
+            e continuar evoluindo projeto a projeto.
+          </p>
+        </div>
+      </section>
+
+      <section id="projetos">
+        <div class="sec-head">
+          <h2>Projetos</h2>
+          <p>Projetos reais, publicados e abertos. Cada um passa por testes e revisão antes de ir ao ar.</p>
+        </div>
+
+        <article class="project">
+          <div class="project-body">
+            <div>
+              <span class="proj-flag">Projeto em destaque</span>
+              <h3>Cadastro de Alunos</h3>
+              <p class="desc">
+                Sistema web completo para cadastro e gestão de alunos, com banco de dados,
+                cursos, informações detalhadas do aluno e área restrita de administrador.
+              </p>
+              <ul class="feat-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Banco de dados SQLite</strong> guardando alunos, cursos e administrador</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Administrador criado no primeiro acesso</strong> — sem senha padrão no código</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>45 testes automatizados</strong> cobrindo a API do sistema</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Auditoria de segurança completa</strong> — bugs críticos encontrados, corrigidos e retestados</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Código legível e documentado</strong>, com decisões técnicas registradas no README</span>
+                </li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Testes automatizados</span>
+                <span class="tag">Licença MIT</span>
+              </div>
+              <div class="proj-links">
+                <a class="btn btn-primary" href="https://github.com/blueblack01/cadastro-do-aluno" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                  Ver no GitHub
+                </a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7543784188458700800/" target="_blank" rel="noopener">Post de lançamento no LinkedIn</a>
+              </div>
+            </div>
+            <div class="term" aria-label="Resultado da suíte de testes do projeto">
+              <div class="term-bar">
+                <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+                <span class="t">testes — cadastro-do-aluno</span>
+              </div>
+              <pre><span class="dim">$</span> node testes/teste-api.js
+
+<span class="dim">Executando suíte de testes da API…</span>
+Cadastro e consulta de alunos .... <span class="grn">ok</span>
+Cursos e matrículas .............. <span class="grn">ok</span>
+Login e sessão do administrador ... <span class="grn">ok</span>
+Primeiro acesso (criar admin) ..... <span class="grn">ok</span>
+Segurança e rotas inválidas ....... <span class="grn">ok</span>
+
+<span class="grn">45/45 testes passando</span> <span class="dim">✔</span></pre>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>45/45</b><span>testes automatizados</span></div>
+            <div class="stat"><b>Node.js + SQLite</b><span>stack do projeto</span></div>
+            <div class="stat"><b>MIT</b><span>licença open source</span></div>
+          </div>
+        </article>
+
+        <div class="next-grid">
+          <div class="next-card">
+            <span class="wip">Em definição</span>
+            <h3>Projeto 2</h3>
+            <p>Próximo projeto do portfólio em definição. Vai seguir o mesmo padrão do Projeto 1: testes, revisão e publicação aberta no GitHub.</p>
+          </div>
+          <div class="next-card">
+            <span class="wip">Planejado</span>
+            <h3>Projeto 3</h3>
+            <p>Terceiro projeto planejado para completar o portfólio. Será anunciado aqui assim que entrar em desenvolvimento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="conhecimentos">
+        <div class="sec-head">
+          <h2>Conhecimentos</h2>
+          <p>O que estou estudando e praticando agora, com o nível real de cada item.</p>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m9 21h6M12 18v3"/></svg>
+              Front-end
+            </h3>
+            <ul class="skill-list">
+              <li class="skill"><div><span class="name">HTML</span><span class="note">Estrutura de páginas web</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">CSS</span><span class="note">Estilo e layout responsivo</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">JavaScript</span><span class="note">Lógica e interatividade — o básico</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">React</span><span class="note">Componentes e interfaces</span></div><span class="lvl">Em aprendizado</span></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+              Back-end e dados
+            </h3>
+            <ul class="skill-list">
+              <li class="skill"><div><span class="name">Node.js</span><span class="note">API do Projeto 1</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">Python</span><span class="note">Fundamentos da linguagem</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">Java</span><span class="note">Fundamentos da linguagem</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">Banco de dados</span><span class="note">SQL e SQLite na prática</span></div><span class="lvl">Em aprendizado</span></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>
+              Ferramentas e IA
+            </h3>
+            <ul class="skill-list">
+              <li class="skill"><div><span class="name">Git e GitHub</span><span class="note">Versionamento e projetos públicos</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">Engenharia de prompt</span><span class="note">Design de prompts — meta de especialização</span></div><span class="lvl">Em aprendizado</span></li>
+              <li class="skill"><div><span class="name">Vibe coding</span><span class="note">Desenvolvimento assistido por IA, com revisão e testes</span></div><span class="lvl">Praticando</span></li>
+              <li class="skill"><div><span class="name">Testes e auditoria</span><span class="note">Suítes automatizadas e revisão de segurança</span></div><span class="lvl">Praticando</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="honest-note">
+          <strong>Transparência:</strong> estou no início da jornada. Tudo nesta lista está
+          <strong>em aprendizado</strong> — não me apresento como especialista em nada. O que eu
+          garanto é o processo: estudo, pratico em projetos reais, testo e mostro o código aberto
+          para quem quiser conferir.
+        </div>
+      </section>
+
+      <section id="formacao">
+        <div class="sec-head">
+          <h2>Formação e cursos</h2>
+          <p>Graduação em andamento e treinamentos em tecnologia e IA.</p>
+        </div>
+        <div class="edu-list">
+          <div class="edu">
+            <div>
+              <span class="org">Estácio</span>
+              <h3>Análise e Desenvolvimento de Sistemas</h3>
+              <p>Graduação tecnológica em andamento — base de programação, banco de dados e desenvolvimento de sistemas.</p>
+            </div>
+            <span class="when doing">Cursando</span>
+          </div>
+          <div class="edu">
+            <div>
+              <span class="org">Google Skills</span>
+              <h3>Introduction to Generative AI</h3>
+              <p>Curso introdutório de IA generativa do Google (nível iniciante), com selo de conclusão ao final do curso.</p>
+            </div>
+            <span class="when doing">Em andamento</span>
+          </div>
+          <div class="edu">
+            <div>
+              <span class="org">Google Skills</span>
+              <h3>Laboratório GSP1154 — Studio no Gemini</h3>
+              <p>Laboratório prático “Comece a usar o Studio no Gemini”: prototipagem de aplicativo de IA generativa, design de prompts, prompts multimodais e geração de mídia. Instruções já estudadas por completo; execução em andamento.</p>
+            </div>
+            <span class="when doing">Em andamento</span>
+          </div>
+          <div class="edu">
+            <div>
+              <span class="org">Google Skills</span>
+              <h3>Design de Prompts — quiz de revisão</h3>
+              <p>Revisão concluída sobre temperatura, templates de prompt, instruções do sistema, delimitadores de contexto e raciocínio passo a passo.</p>
+            </div>
+            <span class="when done">Concluído</span>
+          </div>
+          <div class="edu">
+            <div>
+              <span class="org">Google Developers</span>
+              <h3>GEAR — Gemini Agent Ready</h3>
+              <p>Membro ativo da comunidade oficial do Google para criar e publicar agentes de IA com o Gemini.</p>
+            </div>
+            <span class="when done">Membro ativo</span>
+          </div>
+          <div class="edu">
+            <div>
+              <span class="org">Idiomas</span>
+              <h3>Inglês</h3>
+              <p>Em estudo, em paralelo à graduação — foco em leitura técnica e conteúdo de tecnologia.</p>
+            </div>
+            <span class="when doing">Estudando</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="sec-head">
+          <h2>Contato e perfis</h2>
+          <p>Meus canais oficiais — projetos, trajetória e publicações.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://github.com/blueblack01" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+            <span><b>GitHub</b><span>@blueblack01 — projetos e código</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/carlos-gabriel-d-pinheiro" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg></span>
+            <span><b>LinkedIn</b><span>Carlos Gabriel D Pinheiro</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/g.dourad0" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span><b>Instagram profissional</b><span>@g.dourad0 — tecnologia e estudos</span></span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Carlos Gabriel D Pinheiro — São Paulo/SP</span>
+        <span>Portfólio atualizado conforme novos projetos são publicados.</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+        function onScroll() {
+          var y = window.scrollY + 120;
+          var current = null;
+          sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
